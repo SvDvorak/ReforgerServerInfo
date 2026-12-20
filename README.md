@@ -14,6 +14,15 @@ There's no login and nothing can be changed from the page. Of the player data, o
 
 Tested with Arma Reforger 1.9.0.42 on the [acemod/arma-reforger](https://github.com/acemod/docker-reforger) Docker image. The game version and address are read from the server's log lines, so a future game update that changes their wording would need a code change.
 
+## Credits
+
+<a href="https://0rwx.com"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/AI-X-dark.svg">
+  <img src="docs/AI-X-light.svg" alt="AI:X, AI made" width="80">
+</picture></a>
+
+This project was made with [Claude](https://claude.com/claude-code) Opus 5.5.
+
 ## How it works
 
 ```
@@ -217,10 +226,6 @@ docker-compose.dev.yml    local testing with fakes
 docker-compose.prod.yml   the site (backend + web)
 .env.example              settings for docker-compose.prod.yml
 ```
-
-## Credits
-
-This project was made with [Claude](https://claude.com/claude-code) Opus 5.5.
 
 ## License
 
