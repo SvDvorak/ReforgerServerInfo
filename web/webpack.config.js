@@ -24,7 +24,8 @@ module.exports = {
     }),
     new HtmlWebpackPlugin({
       title: 'Reforger Server Info',
-      template: './src/index.html'
+      template: './src/index.html',
+      favicon: './src/favicon.svg'
     })
   ],
   module: {
