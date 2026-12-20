@@ -1,0 +1,21 @@
+{
+  "name": "reforgerserverinfo-backend",
+  "version": "0.1.0",
+  "description": "Backend for Reforger Server Info: polls the Arma Reforger server over RCON and serves filtered status",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "fake-rcon": "node dev/fake-rcon-server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.5.0"
+  }
+}

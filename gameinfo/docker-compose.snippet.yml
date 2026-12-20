@@ -1,0 +1,14 @@
+# Add this under "services:" in the docker-compose.yml that runs the Reforger container (acemod/arma-reforger),
+# with this gameinfo folder copied next to that file. The two volume paths must be the same host folders the
+# Reforger container mounts as /reforger/Configs and /home/profile (here ./data/configs and ./data/profile).
+  reforger-game-info:
+    container_name: reforger_game_info
+    build: ./gameinfo
+    image: reforger_game_info
+    restart: unless-stopped
+    read_only: true
+    ports:
+      - "8099:8099/tcp"   # read by the website's backend, LAN only (like RCON)
+    volumes:
+      - ./data/configs:/configs:ro
+      - ./data/profile/logs:/logs:ro

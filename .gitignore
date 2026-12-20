@@ -1,0 +1,23 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets: copy .env.example to .env
+.env
+
+# Personal design notes and mockups
+Mockup/
+ProjectDesign.md
+ProjectDesign.backup.txt
+
+# Personal deploy scripts
+deploy*.bat
+
+# Local test input for the fake RCON server (see docker-compose.dev.yml)
+backend/dev/players.txt
+
+# Editor files
+*.swp
+*~
+.vscode/
+.idea/

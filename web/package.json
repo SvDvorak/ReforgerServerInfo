@@ -1,0 +1,24 @@
+{
+  "name": "reforgerserverinfo-web",
+  "version": "0.1.0",
+  "description": "Frontend for Reforger Server Info",
+  "private": true,
+  "scripts": {
+    "build": "webpack"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.10.0",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.3",
+    "style-loader": "^4.0.0",
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.5.0",
+    "vue": "^3.5.48",
+    "vue-loader": "^17.4.2",
+    "webpack": "^5.100.2"
+  },
+  "devDependencies": {
+    "webpack-cli": "^6.0.1"
+  }
+}

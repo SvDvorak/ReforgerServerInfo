@@ -1,0 +1,16 @@
+{
+  "name": "reforgerserverinfo-gameinfo",
+  "version": "0.1.0",
+  "description": "Runs next to the Arma Reforger server and serves its name, game version, internet address and max players from its config and log files",
+  "private": true,
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.5.0"
+  }
+}

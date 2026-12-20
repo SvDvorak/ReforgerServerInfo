@@ -1,0 +1,46 @@
+# Local testing: runs against a fake game server (fake RCON + gameinfo on test files).
+# docker compose -f docker-compose.dev.yml up --build, then open http://localhost:8080
+services:
+  reforger-info-backend:
+    container_name: reforger_info_backend
+    build: backend/.
+    image: reforger_info_backend
+    environment:
+      - GAME_SERVER_HOST=fake-gameserver
+      - RCON_PORT=19999
+      - RCON_PASSWORD=test
+      - POLL_INTERVAL_SECONDS=5
+    depends_on:
+      - fake-gameserver
+      - reforger-game-info
+    restart: unless-stopped
+  reforger-info-web:
+    container_name: reforger_info_web
+    build: web/.
+    image: reforger_info_web
+    ports:
+      - '8080:80'
+    depends_on:
+      - reforger-info-backend
+    restart: unless-stopped
+  fake-gameserver:
+    container_name: fake_gameserver
+    image: node:24-slim
+    volumes:
+      - ./backend/dev:/fake:ro
+    command: ["node", "/fake/fake-rcon-server.js"]
+    environment:
+      - RCON_PASSWORD=test
+      - FAKE_PLAYERS=Rook,Falcon,Nomad
+      # Create/edit backend/dev/players.txt (comma-separated names) to simulate players joining and leaving
+      - FAKE_PLAYERS_FILE=/fake/players.txt
+  # The real gameinfo service, reading test files instead of the game server's.
+  # Shares fake-gameserver's network, so both are reached at the same host name, like on the real game server.
+  reforger-game-info:
+    container_name: reforger_game_info
+    build: gameinfo/.
+    image: reforger_game_info
+    network_mode: "service:fake-gameserver"
+    volumes:
+      - ./gameinfo/dev/configs:/configs:ro
+      - ./gameinfo/dev/logs:/logs:ro

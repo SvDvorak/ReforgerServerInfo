@@ -1,0 +1,20 @@
+{
+    "bindAddress": "0.0.0.0",
+    "bindPort": 2001,
+    "publicAddress": "",
+    "publicPort": 2001,
+    "game": {
+        "name": "Example Server (local test)",
+        "password": "not-the-real-one",
+        "passwordAdmin": "not-the-real-one",
+        "scenarioId": "{94EE8DD09E759B9A}Missions/BTL_Eden.conf",
+        "maxPlayers": 8,
+        "visible": false
+    },
+    "rcon": {
+        "address": "0.0.0.0",
+        "port": 19999,
+        "password": "not-the-real-one",
+        "permission": "monitor"
+    }
+}

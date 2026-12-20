@@ -1,0 +1,26 @@
+# Production: needs a .env next to this file (see .env.example)
+services:
+  reforger-info-backend:
+    container_name: reforger_info_backend
+    build: backend/.
+    image: reforger_info_backend
+    environment:
+      - GAME_SERVER_HOST=${GAME_SERVER_HOST:?GAME_SERVER_HOST must be set in .env}
+      - RCON_PORT=${RCON_PORT:-19999}
+      - GAMEINFO_PORT=${GAMEINFO_PORT:-8099}
+      - RCON_PASSWORD=${RCON_PASSWORD:?RCON_PASSWORD must be set in .env}
+      - POLL_INTERVAL_SECONDS=${POLL_INTERVAL_SECONDS:-10}
+    restart: unless-stopped
+  reforger-info-web:
+    container_name: reforger_info_web
+    build: web/.
+    image: reforger_info_web
+    depends_on:
+      - reforger-info-backend
+    restart: unless-stopped
+
+# Uses external network with routing
+networks:
+  default:
+    name: production
+    external: true
