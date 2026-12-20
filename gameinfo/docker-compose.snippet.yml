@@ -8,7 +8,7 @@
     restart: unless-stopped
     read_only: true
     ports:
-      - "8099:8099/tcp"   # read by the website's backend, LAN only (like RCON)
+      - "8099:8099/tcp"   # read by the site's backend, keep it off the internet (see README)
     volumes:
       - ./data/configs:/configs:ro
       - ./data/profile/logs:/logs:ro
