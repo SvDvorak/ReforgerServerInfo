@@ -16,10 +16,12 @@ Tested with Arma Reforger 1.9.0.42 on the [acemod/arma-reforger](https://github.
 
 ## Credits
 
-<a href="https://0rwx.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/AI-X-dark.svg">
-  <img src="docs/AI-X-light.svg" alt="AI:X, AI made" width="80">
-</picture></a>
+<a href="https://0rwx.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/AI-X-dark.svg">
+    <img src="docs/AI-X-light.svg" alt="AI:X, AI made" width="80">
+  </picture>
+</a>
 
 This project was made with [Claude](https://claude.com/claude-code) Opus 5.5.
 
